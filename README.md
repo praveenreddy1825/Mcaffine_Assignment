@@ -44,7 +44,22 @@ Detailed architectural, technical, and operational documentation is maintained i
 ## Architecture & Folder Layout
 
 ```
-├── backend/
+├── part-1-theme/
+│   ├── sections/
+│   │   └── multipurpose-listing.liquid # Reusable OS 2.0 carousel/grid section
+│   ├── assets/
+│   │   ├── multipurpose-listing.css    # Scoped styles (.mpl-) with scroll-snap
+│   │   └── multipurpose-listing.js     # Multi-instance safe Vanilla JS controller
+│   ├── layout/
+│   │   └── theme.liquid                # Base OS 2.0 layout
+│   ├── templates/
+│   │   └── index.json                  # Homepage JSON template referencing section
+│   ├── config/
+│   │   ├── settings_schema.json        # Theme settings schema
+│   │   └── settings_data.json          # Theme settings default data
+│   └── preview/
+│       └── index.html                  # Standalone local browser preview
+├── part-2-backend/
 │   ├── src/
 │   │   ├── config/
 │   │   │   ├── env.js                # Zero-dependency environment variable loader
@@ -73,7 +88,7 @@ Detailed architectural, technical, and operational documentation is maintained i
 │   │   └── logApi.test.js            # Automated integration test suite for /api/logs
 │   ├── .env.example                  # Sanitized environment template
 │   └── package.json
-├── frontend/
+├── part-3-frontend/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── Header.jsx            # Top navbar, connection badge, live refresh
@@ -95,21 +110,6 @@ Detailed architectural, technical, and operational documentation is maintained i
 │   ├── vite.config.js                # Vite build configuration
 │   ├── .env.example                  # Frontend environment configuration template
 │   └── package.json
-├── theme/
-│   ├── sections/
-│   │   └── multipurpose-listing.liquid # Reusable OS 2.0 carousel/grid section
-│   ├── assets/
-│   │   ├── multipurpose-listing.css    # Scoped styles (.mpl-) with scroll-snap
-│   │   └── multipurpose-listing.js     # Multi-instance safe Vanilla JS controller
-│   ├── layout/
-│   │   └── theme.liquid                # Base OS 2.0 layout
-│   ├── templates/
-│   │   └── index.json                  # Homepage JSON template referencing section
-│   ├── config/
-│   │   ├── settings_schema.json        # Theme settings schema
-│   │   └── settings_data.json          # Theme settings default data
-│   └── preview/
-│       └── index.html                  # Standalone local browser preview
 └── reports/
     ├── 00-Overview-and-Architecture.md # Project summary, system design & Q&A
     ├── 00-Overview-and-Architecture.pdf# Printable PDF
@@ -139,7 +139,7 @@ Detailed architectural, technical, and operational documentation is maintained i
 - **Shopify Development Store**: With a Dev Dashboard App configured.
 
 ```bash
-cd backend
+cd part-2-backend
 npm install
 npm start
 ```
@@ -148,7 +148,7 @@ npm start
 
 ## Environment Configuration
 
-Configure `backend/.env` using the template in `backend/.env.example`:
+Configure `part-2-backend/.env` using the template in `part-2-backend/.env.example`:
 ```env
 PORT=5000
 MONGODB_URI=mongodb://localhost:27017/shopify_master_logs
@@ -202,7 +202,7 @@ The backend implements GraphQL Admin API operations using API version **`2026-10
 
 ## Part 3: Centralized Master Logs System
 
-### MasterLog Data Model (`backend/src/models/MasterLog.js`)
+### MasterLog Data Model (`part-2-backend/src/models/MasterLog.js`)
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
@@ -304,7 +304,7 @@ To fulfill the prototype requirement for tracking code changes and theme release
 2. **CLI Simulation Utility**:
    Run the dedicated CLI tool to inject a deployment record directly:
    ```bash
-   node backend/scripts/simulateDeployment.js --store praveen-1kdgsjem.myshopify.com --actor "dev:praveen" --desc "Deployed multipurpose-listing.liquid"
+   node part-2-backend/scripts/simulateDeployment.js --store praveen-1kdgsjem.myshopify.com --actor "dev:praveen" --desc "Deployed multipurpose-listing.liquid"
    ```
    *The generated deployment event appears immediately in the React Dashboard and is retrievable via `GET /api/logs?eventCategory=theme`.*
 
@@ -340,7 +340,7 @@ The frontend is a dedicated, production-grade operations dashboard built with Re
 
 1. **Navigate to the frontend directory**:
    ```bash
-   cd frontend
+   cd part-3-frontend
    ```
 
 2. **Install dependencies**:
@@ -349,7 +349,7 @@ The frontend is a dedicated, production-grade operations dashboard built with Re
    ```
 
 3. **Configure Environment**:
-   Create `frontend/.env` (or copy from `frontend/.env.example`):
+   Create `part-3-frontend/.env` (or copy from `part-3-frontend/.env.example`):
    ```env
    VITE_API_BASE_URL=http://localhost:5000/api
    ```
@@ -370,11 +370,11 @@ The frontend is a dedicated, production-grade operations dashboard built with Re
 ## Testing Guide & Automated Verification
 
 ### Automated Integration Tests
-An automated test suite is provided in [`backend/tests/logApi.test.js`](backend/tests/logApi.test.js) covering pagination, filtering, search, date ranges, error cases, and single log retrieval.
+An automated test suite is provided in [`part-2-backend/tests/logApi.test.js`](part-2-backend/tests/logApi.test.js) covering pagination, filtering, search, date ranges, error cases, and single log retrieval.
 
 To run:
 ```bash
-node backend/tests/logApi.test.js
+node part-2-backend/tests/logApi.test.js
 ```
 *Result: 37 automated test assertions passed.*
 

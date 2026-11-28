@@ -14,7 +14,7 @@ Build a Node.js backend that manages products in a Shopify development store thr
 ## 2. Project structure
 
 ```
-backend/
+part-2-backend/
   src/
     config/        environment loading and MongoDB connection
     controllers/   request handling and input validation
@@ -108,7 +108,7 @@ These were confirmed against the live store before implementation:
 | `inventoryActivate` mutation | Stock an item at a location |
 | `inventorySetQuantities` mutation | Set the available quantity |
 
-All operations are in `backend/src/services/shopifyService.js`.
+All operations are in `part-2-backend/src/services/shopifyService.js`.
 
 ---
 

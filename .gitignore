@@ -10,16 +10,22 @@ yarn-error.log*
 *.env
 backend/.env
 backend/.env.*
+part-2-backend/.env
+part-2-backend/.env.*
 frontend/.env
 frontend/.env.*
+part-3-frontend/.env
+part-3-frontend/.env.*
 !*.example
 
 # Build outputs
 frontend/dist/
+part-3-frontend/dist/
 dist/
 
 # Shopify CLI local state
 theme/.shopify/dev/
+part-1-theme/.shopify/dev/
 .shopify/
 
 # Logs

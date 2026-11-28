@@ -8,10 +8,10 @@ Build a reusable Shopify theme section that displays products, collections, blog
 
 | File | Purpose |
 | :--- | :--- |
-| `theme/sections/multipurpose-listing.liquid` | Section markup, Liquid logic and schema |
-| `theme/assets/multipurpose-listing.css` | Section styles |
-| `theme/assets/multipurpose-listing.js` | Slider controls |
-| `theme/templates/index.json` | Example template using the section |
+| `part-1-theme/sections/multipurpose-listing.liquid` | Section markup, Liquid logic and schema |
+| `part-1-theme/assets/multipurpose-listing.css` | Section styles |
+| `part-1-theme/assets/multipurpose-listing.js` | Slider controls |
+| `part-1-theme/templates/index.json` | Example template using the section |
 | `reports/shopify-setup.md` | Shopify Admin setup steps |
 
 ## 3. Implementation

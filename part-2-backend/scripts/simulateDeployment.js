@@ -1,7 +1,7 @@
 /**
  *Commands to verify..
- *   node backend/scripts/simulateDeployment.js
- *   node backend/scripts/simulateDeployment.js --store praveen-1kdgsjem.myshopify.com --actor "dev:praveen" --desc "Hotfix release"
+ *   node part-2-backend/scripts/simulateDeployment.js
+ *   node part-2-backend/scripts/simulateDeployment.js --store praveen-1kdgsjem.myshopify.com --actor "dev:praveen" --desc "Hotfix release"
  */
 //CLI Tool: Simulate Shopify Theme / CI/CD Deployment Event
 

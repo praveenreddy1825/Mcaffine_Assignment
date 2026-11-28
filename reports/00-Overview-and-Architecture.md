@@ -162,14 +162,14 @@ The section can be added to any JSON template. Shopify's theme checker reports n
 ## 9. Project structure
 
 ```
-backend/      Node.js API (Part 2 and Part 3)
-  src/          configuration, controllers, routes, services, models, middleware
-  scripts/      webhook registration, demo webhooks, simulated deployments
-  tests/        automated tests
-frontend/     React dashboard (Part 3)
-theme/        Shopify theme files (Part 1)
-reports/      reports, setup guide, API reference, architecture,
-              Postman collection, sample payloads
+part-1-theme/   Shopify theme files (Part 1)
+part-2-backend/ Node.js API (Part 2 and Part 3)
+  src/            configuration, controllers, routes, services, models, middleware
+  scripts/        webhook registration, demo webhooks, simulated deployments
+  tests/          automated tests
+part-3-frontend/ React dashboard (Part 3)
+reports/        reports, setup guide, API reference, architecture,
+                Postman collection, sample payloads
 ```
 
 ## 10. Shopify configuration
@@ -186,7 +186,7 @@ reports/      reports, setup guide, API reference, architecture,
 
 ## 11. Security and data handling
 
-- No credentials are stored in source code. Secrets are kept in `backend/.env`, which is not committed; `backend/.env.example` contains placeholders only.
+- No credentials are stored in source code. Secrets are kept in `part-2-backend/.env`, which is not committed; `part-2-backend/.env.example` contains placeholders only.
 - Access tokens and secrets are never logged or returned by any API.
 - Webhooks are only accepted with a valid Shopify HMAC signature on the raw request body.
 - Store credentials saved by Part 3 are encrypted.
@@ -197,13 +197,13 @@ reports/      reports, setup guide, API reference, architecture,
 
 1. Install Node.js 20 or later and MongoDB (local or cloud).
 2. Backend:
-   - In `backend/`, copy `.env.example` to `.env`.
+   - In `part-2-backend/`, copy `.env.example` to `.env`.
    - Fill in the store domain, client ID and client secret.
    - Run `npm install`.
    - Run `npm run verify` to check the connection and scopes.
    - Run `npm start`. The API runs on port 5000.
-3. Dashboard: in `frontend/`, run `npm install` and `npm run dev`. It runs on port 3000.
-4. Theme: upload the `theme/` folder with `shopify theme push --unpublished`, then add the section in the Theme Editor. Alternatively, open `theme/preview/index.html` for a local preview with sample data.
+3. Dashboard: in `part-3-frontend/`, run `npm install` and `npm run dev`. It runs on port 3000.
+4. Theme: upload the `part-1-theme/` folder with `shopify theme push --unpublished`, then add the section in the Theme Editor. Alternatively, open `part-1-theme/preview/index.html` for a local preview with sample data.
 5. Live webhooks: expose the backend through a public HTTPS address (for example ngrok), then run `npm run webhooks:register -- --address <url>`.
 
 ## 13. Testing summary

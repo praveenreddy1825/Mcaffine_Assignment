@@ -210,10 +210,10 @@ You can also trigger simulated deployment events directly from the command line 
 
 ```bash
 # Default simulated release
-node backend/scripts/simulateDeployment.js
+node part-2-backend/scripts/simulateDeployment.js
 
 # Custom options
-node backend/scripts/simulateDeployment.js --store praveen-1kdgsjem.myshopify.com --actor "dev:praveen" --desc "Hotfix multipurpose-listing.css"
+node part-2-backend/scripts/simulateDeployment.js --store praveen-1kdgsjem.myshopify.com --actor "dev:praveen" --desc "Hotfix multipurpose-listing.css"
 ```
 
 ---
