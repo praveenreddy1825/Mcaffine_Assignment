@@ -30,12 +30,11 @@ A production-grade full-stack engineering implementation spanning:
 
 ## Technical Documentation Index
 
-Detailed architectural and operational documentation is maintained in the [`docs/`](docs/) directory:
-- 📑 [**Developer Overview & Deliverables**](docs/assignment-completeness-report.md): Plain-English summary of Parts 1, 2, and 3, how to run them, and key design decisions.
-- 📑 [**System Architecture & Data Flow**](docs/architecture.md): Visual Mermaid diagram separating actual implemented flows from proposed production components (queue, workers, DLQ).
-- 📑 [**Part 3 Architecture Walkthrough**](docs/part3-architecture-walkthrough.md): Technical analysis of multi-store onboarding, event ordering, actor attribution, Git vs. Admin edits, and scaling.
-- 📑 [**Master Logs API & Event Reference**](docs/master-logs-api.md): Complete specifications for retrieval endpoints, query parameters, MongoDB schema, and redacted sample payloads.
-- 📑 [**Shopify Metafield & Theme Setup Guide**](docs/shopify-setup.md): Admin setup instructions for `custom.featured_label` and `custom.featured_description`.
+Detailed architectural, technical, and operational documentation is maintained in the [`docs/`](docs/) directory:
+- 📑 [**Complete Overview & System Architecture**](docs/00-Overview-and-Architecture.md) ([PDF](docs/00-Overview-and-Architecture.pdf)): Full project summary, system design, multi-store architecture, and production roadmap.
+- 📑 [**Part 1 Theme Report**](docs/part-1-theme/Part-1-Theme-Report.md) ([PDF](docs/part-1-theme/Part-1-Theme-Report.pdf)): Liquid section implementation, schema, CSS/JS, performance, and Theme Editor setup.
+- 📑 [**Part 2 Backend Report**](docs/part-2-backend/Part-2-Backend-Report.md) ([PDF](docs/part-2-backend/Part-2-Backend-Report.pdf)): GraphQL API (2026-10), cursor pagination, location inventory mutations, and HMAC verification.
+- 📑 [**Part 3 Master Logs Report**](docs/part-3-master-logs/Part-3-Master-Logs-Report.md) ([PDF](docs/part-3-master-logs/Part-3-Master-Logs-Report.pdf)): Multi-store event ingestion, honest attribution, IST dashboard, and scaling Q&A.
 - 📑 [**Postman Collection**](docs/postman_collection.json): Ready-to-import requests for Product APIs, Master Logs APIs, and Webhook HMAC security tests.
 
 ---
