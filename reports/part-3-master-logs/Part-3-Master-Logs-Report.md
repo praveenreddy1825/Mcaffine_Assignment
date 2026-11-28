@@ -129,7 +129,7 @@ Deployments are simulated in the prototype and clearly labelled. In production, 
 | `GET /api/activities/summary` | Dashboard totals |
 | `GET /api/activities/export` | CSV export |
 
-Required scopes: `read_products` (products, collections and Events API lookups), `read_discounts`, `read_themes`. Full API details and sample payloads are in `docs/master-logs-api.md`.
+Required scopes: `read_products` (products, collections and Events API lookups), `read_discounts`, `read_themes`. Full API details and sample payloads are in `reports/master-logs-api.md`.
 
 ## 12. Testing
 

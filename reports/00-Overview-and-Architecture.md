@@ -168,7 +168,7 @@ backend/      Node.js API (Part 2 and Part 3)
   tests/        automated tests
 frontend/     React dashboard (Part 3)
 theme/        Shopify theme files (Part 1)
-docs/         reports, setup guide, API reference, architecture,
+reports/      reports, setup guide, API reference, architecture,
               Postman collection, sample payloads
 ```
 

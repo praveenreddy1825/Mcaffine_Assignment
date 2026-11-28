@@ -25,7 +25,7 @@ backend/
     app.js         Express app setup
     server.js      starts the server
   .env.example     configuration template (placeholders only)
-docs/postman_collection.json   test requests
+reports/postman_collection.json test requests
 ```
 
 ---
@@ -197,7 +197,7 @@ npm run verify           # check connection and scopes
 npm start                # http://localhost:5000
 ```
 
-Import `docs/postman_collection.json` into Postman and set the `baseUrl`, `shopDomain` and `webhookSecret` variables.
+Import `reports/postman_collection.json` into Postman and set the `baseUrl`, `shopDomain` and `webhookSecret` variables.
 
 ---
 

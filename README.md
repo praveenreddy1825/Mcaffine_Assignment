@@ -30,14 +30,14 @@ A production-grade full-stack engineering implementation spanning:
 
 ## Technical Documentation Index
 
-Detailed architectural, technical, and operational documentation is maintained in the [`docs/`](docs/) directory:
-- 📑 [**Complete Overview & System Architecture**](docs/00-Overview-and-Architecture.md) ([PDF](docs/00-Overview-and-Architecture.pdf)): Full project summary, system design, multi-store architecture, and production roadmap.
-- 📑 [**Part 1 Theme Report**](docs/part-1-theme/Part-1-Theme-Report.md) ([PDF](docs/part-1-theme/Part-1-Theme-Report.pdf)): Liquid section implementation, schema, CSS/JS, performance, and Theme Editor setup.
-- 📑 [**Part 2 Backend Report**](docs/part-2-backend/Part-2-Backend-Report.md) ([PDF](docs/part-2-backend/Part-2-Backend-Report.pdf)): GraphQL API (2026-10), cursor pagination, location inventory mutations, and HMAC verification.
-- 📑 [**Part 3 Master Logs Report**](docs/part-3-master-logs/Part-3-Master-Logs-Report.md) ([PDF](docs/part-3-master-logs/Part-3-Master-Logs-Report.pdf)): Multi-store event ingestion, honest attribution, IST dashboard, and scaling Q&A.
-- 📑 [**Shopify Admin & Metafield Setup Guide**](docs/shopify-setup.md): Step-by-step instructions for metafield definitions, dynamic sources, and templates.
-- 📑 [**Master Logs API & Event Reference**](docs/master-logs-api.md): Complete schema reference, query endpoints, indexes, and simulated deployment events.
-- 📑 [**Postman Collection**](docs/postman_collection.json): Ready-to-import requests for Product APIs, Master Logs APIs, and Webhook HMAC security tests.
+Detailed architectural, technical, and operational documentation is maintained in the [`reports/`](reports/) directory:
+- 📑 [**Complete Overview & System Architecture**](reports/00-Overview-and-Architecture.md) ([PDF](reports/00-Overview-and-Architecture.pdf)): Full project summary, system design, multi-store architecture, and production roadmap.
+- 📑 [**Part 1 Theme Report**](reports/part-1-theme/Part-1-Theme-Report.md) ([PDF](reports/part-1-theme/Part-1-Theme-Report.pdf)): Liquid section implementation, schema, CSS/JS, performance, and Theme Editor setup.
+- 📑 [**Part 2 Backend Report**](reports/part-2-backend/Part-2-Backend-Report.md) ([PDF](reports/part-2-backend/Part-2-Backend-Report.pdf)): GraphQL API (2026-10), cursor pagination, location inventory mutations, and HMAC verification.
+- 📑 [**Part 3 Master Logs Report**](reports/part-3-master-logs/Part-3-Master-Logs-Report.md) ([PDF](reports/part-3-master-logs/Part-3-Master-Logs-Report.pdf)): Multi-store event ingestion, honest attribution, IST dashboard, and scaling Q&A.
+- 📑 [**Shopify Admin & Metafield Setup Guide**](reports/shopify-setup.md): Step-by-step instructions for metafield definitions, dynamic sources, and templates.
+- 📑 [**Master Logs API & Event Reference**](reports/master-logs-api.md): Complete schema reference, query endpoints, indexes, and simulated deployment events.
+- 📑 [**Postman Collection**](reports/postman_collection.json): Ready-to-import requests for Product APIs, Master Logs APIs, and Webhook HMAC security tests.
 
 ---
 
@@ -110,7 +110,7 @@ Detailed architectural, technical, and operational documentation is maintained i
 │   │   └── settings_data.json          # Theme settings default data
 │   └── preview/
 │       └── index.html                  # Standalone local browser preview
-└── docs/
+└── reports/
     ├── 00-Overview-and-Architecture.md # Project summary, system design & Q&A
     ├── 00-Overview-and-Architecture.pdf# Printable PDF
     ├── part-1-theme/
@@ -379,7 +379,7 @@ node backend/tests/logApi.test.js
 *Result: 37 automated test assertions passed.*
 
 ### Postman Collection
-Import `docs/postman_collection.json` into Postman to run:
+Import `reports/postman_collection.json` into Postman to run:
 - **Product Endpoints (1–11)**: Full CRUD, cursor pagination, status filtering, and validation.
 - **Master Logs Endpoints (1–8)**: Paginated lists, category/action/domain filters, date range, search, and single log lookup.
 - **Webhook Security Tests (1–2)**: Validates rejection of unsigned and tampered webhooks.

@@ -12,7 +12,7 @@ Build a reusable Shopify theme section that displays products, collections, blog
 | `theme/assets/multipurpose-listing.css` | Section styles |
 | `theme/assets/multipurpose-listing.js` | Slider controls |
 | `theme/templates/index.json` | Example template using the section |
-| `docs/shopify-setup.md` | Shopify Admin setup steps |
+| `reports/shopify-setup.md` | Shopify Admin setup steps |
 
 ## 3. Implementation
 
@@ -112,4 +112,4 @@ Each section on a page has its own controller that works only inside that sectio
 
 ## 8. Summary
 
-The section meets the Part 1 requirements. It displays all four content types from store data, provides every setting and toggle listed in the brief, works as a swipeable slider or a grid, and supports multiple instances on the same page. It is accessible, handles missing content without breaking the layout, and loads images efficiently. The Shopify Admin configuration (metafields, dynamic sources and templates) is documented in `docs/shopify-setup.md`.
+The section meets the Part 1 requirements. It displays all four content types from store data, provides every setting and toggle listed in the brief, works as a swipeable slider or a grid, and supports multiple instances on the same page. It is accessible, handles missing content without breaking the layout, and loads images efficiently. The Shopify Admin configuration (metafields, dynamic sources and templates) is documented in `reports/shopify-setup.md`.
