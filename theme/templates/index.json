@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "featured_multipurpose_products": {
+      "type": "multipurpose-listing",
+      "settings": {
+        "content_type": "products",
+        "selected_collection": "",
+        "subheading": "Freshly Roasted Arabica Skincare",
+        "heading": "Featured Coffee Products",
+        "enable_view_all": true,
+        "cta_text": "View all products",
+        "cta_url": "/collections/all",
+        "max_items": 8,
+        "desktop_columns": 4,
+        "mobile_card_width": "82%",
+        "card_spacing": 16,
+        "enable_slider": true,
+        "enable_arrows": true,
+        "background_color": "#ffffff",
+        "text_color": "#111827",
+        "card_background": "#f9fafb"
+      }
+    }
+  },
+  "order": [
+    "featured_multipurpose_products"
+  ]
+}

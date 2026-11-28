@@ -1,0 +1,496 @@
+{
+  "info": {
+    "_postman_id": "shopify-product-api-collection",
+    "name": "Shopify Product Management & Master Logs API",
+    "description": "Postman collection covering Shopify Admin GraphQL API endpoints (GET, POST, PUT products), Webhook Security Tests, and Centralized Master Logs Query APIs (GET /api/logs, GET /api/logs/:id).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "15516728098929",
+      "type": "string"
+    },
+    {
+      "key": "logId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "endCursor",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Product Endpoints",
+      "item": [
+        {
+          "name": "1. GET Products (Default, first=10)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?first=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "first",
+                  "value": "10",
+                  "description": "Number of items to fetch (1-250)"
+                }
+              ]
+            },
+            "description": "Fetches products using Shopify Admin GraphQL API with cursor pagination."
+          },
+          "response": []
+        },
+        {
+          "name": "2. GET Products (Pagination with Cursor)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?first=5&after={{endCursor}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "first",
+                  "value": "5"
+                },
+                {
+                  "key": "after",
+                  "value": "{{endCursor}}",
+                  "description": "Cursor for next page from previous response pageInfo.endCursor"
+                }
+              ]
+            },
+            "description": "Fetches the next batch of products using the endCursor returned from previous call."
+          },
+          "response": []
+        },
+        {
+          "name": "3. GET Products - Filter ACTIVE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?status=ACTIVE&first=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "ACTIVE",
+                  "description": "Filter by status: ACTIVE"
+                },
+                {
+                  "key": "first",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Filters products by ACTIVE status."
+          },
+          "response": []
+        },
+        {
+          "name": "4. GET Products - Filter DRAFT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?status=DRAFT&first=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "DRAFT",
+                  "description": "Filter by status: DRAFT"
+                },
+                {
+                  "key": "first",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Filters products by DRAFT status."
+          },
+          "response": []
+        },
+        {
+          "name": "5. GET Products - Filter ARCHIVED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?status=ARCHIVED&first=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "ARCHIVED",
+                  "description": "Filter by status: ARCHIVED"
+                },
+                {
+                  "key": "first",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Filters products by ARCHIVED status."
+          },
+          "response": []
+        },
+        {
+          "name": "6. GET Products - Validation Error (Invalid Status)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/products?status=INVALID_STATUS",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "INVALID_STATUS"
+                }
+              ]
+            },
+            "description": "Tests validation for unsupported status filter, expecting HTTP 400."
+          },
+          "response": []
+        },
+        {
+          "name": "7. POST Product - Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"mCaffeine Espresso Deep Face Mask\",\n  \"descriptionHtml\": \"<p>Deep exfoliating gel mask with pure Arabica coffee and AHA.</p>\",\n  \"vendor\": \"mCaffeine\",\n  \"productType\": \"Skincare\",\n  \"status\": \"ACTIVE\",\n  \"tags\": [\"coffee\", \"skincare\", \"mask\", \"exfoliation\"],\n  \"price\": 499.00,\n  \"compareAtPrice\": 599.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            },
+            "description": "Creates a new product in the Shopify store with variants via GraphQL."
+          },
+          "response": []
+        },
+        {
+          "name": "8. POST Product - Validation Error (Missing Title)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vendor\": \"mCaffeine\",\n  \"price\": 299.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products"]
+            },
+            "description": "Validates that missing required title field returns HTTP 400 Bad Request."
+          },
+          "response": []
+        },
+        {
+          "name": "9. PUT Product - Update Product Fields & Price",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"mCaffeine Espresso Deep Face Mask (Updated Formula)\",\n  \"vendor\": \"mCaffeine Pure\",\n  \"status\": \"ACTIVE\",\n  \"price\": 549.00,\n  \"compareAtPrice\": 699.00,\n  \"tags\": [\"coffee\", \"skincare\", \"updated\", \"bestseller\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{productId}}"]
+            },
+            "description": "Updates core fields and variant pricing for an existing product."
+          },
+          "response": []
+        },
+        {
+          "name": "10. PUT Product - Update Inventory Quantity",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"inventoryQuantity\": 50\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "{{productId}}"]
+            },
+            "description": "Updates inventory quantity for the product's primary variant using Shopify's location-aware inventory API."
+          },
+          "response": []
+        },
+        {
+          "name": "11. PUT Product - Not Found Error (Invalid ID)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Non-existent Product\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/products/99999999999999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "products", "99999999999999"]
+            },
+            "description": "Tests handling when product ID does not exist, expecting HTTP 404."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Master Logs Endpoints (Part 3)",
+      "item": [
+        {
+          "name": "1. GET Master Logs (Default Page 1, limit=20)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            },
+            "description": "Fetches normalized Master Logs, newest events first."
+          },
+          "response": []
+        },
+        {
+          "name": "2. GET Master Logs - Filter by Store Domain",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?storeDomain=praveen-1kdgsjem.myshopify.com",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs"],
+              "query": [
+                { "key": "storeDomain", "value": "praveen-1kdgsjem.myshopify.com" }
+              ]
+            },
+            "description": "Filters logs to a specific connected Shopify store domain."
+          },
+          "response": []
+        },
+        {
+          "name": "3. GET Master Logs - Filter by Category (product / collection / discount)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?eventCategory=product",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs"],
+              "query": [
+                { "key": "eventCategory", "value": "product" }
+              ]
+            },
+            "description": "Filters logs by event category."
+          },
+          "response": []
+        },
+        {
+          "name": "4. GET Master Logs - Filter by Action (created / updated / deleted)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?action=updated",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs"],
+              "query": [
+                { "key": "action", "value": "updated" }
+              ]
+            },
+            "description": "Filters logs by action."
+          },
+          "response": []
+        },
+        {
+          "name": "5. GET Master Logs - Search by Keyword (Title or ID)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?search=Coffee",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs"],
+              "query": [
+                { "key": "search", "value": "Coffee" }
+              ]
+            },
+            "description": "Searches logs across resourceTitle and resourceId."
+          },
+          "response": []
+        },
+        {
+          "name": "6. GET Master Logs - Date Range Filter (UTC)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?startDate=2026-11-01T00:00:00Z&endDate=2026-11-30T23:59:59Z",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs"],
+              "query": [
+                { "key": "startDate", "value": "2026-11-01T00:00:00Z" },
+                { "key": "endDate", "value": "2026-11-30T23:59:59Z" }
+              ]
+            },
+            "description": "Filters events that occurred within an ISO 8601 UTC time window."
+          },
+          "response": []
+        },
+        {
+          "name": "7. GET Single Master Log by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs/{{logId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs", "{{logId}}"]
+            },
+            "description": "Retrieves the full normalized event details for a single MongoDB ObjectId."
+          },
+          "response": []
+        },
+        {
+          "name": "8. GET Master Logs - Validation Error (Invalid Filter)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/logs?eventCategory=INVALID_CATEGORY",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "logs"],
+              "query": [
+                { "key": "eventCategory", "value": "INVALID_CATEGORY" }
+              ]
+            },
+            "description": "Tests validation error handling when an unsupported filter is provided (400 Bad Request)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Webhook Security Tests",
+      "item": [
+        {
+          "name": "1. Webhook - Rejection of Missing HMAC Signature",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 15516728098929,\n  \"title\": \"Unsigned Webhook Payload\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/products-update",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "webhooks", "products-update"]
+            },
+            "description": "Demonstrates security enforcement: requests without valid X-Shopify-Hmac-Sha256 are immediately rejected with HTTP 401 Unauthorized."
+          },
+          "response": []
+        },
+        {
+          "name": "2. Webhook - Rejection of Tampered/Invalid HMAC Signature",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Shopify-Hmac-Sha256",
+                "value": "invalid_base64_hmac_signature_here="
+              },
+              {
+                "key": "X-Shopify-Topic",
+                "value": "products/update"
+              },
+              {
+                "key": "X-Shopify-Shop-Domain",
+                "value": "your-store.myshopify.com"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 15516728098929,\n  \"title\": \"Forged Webhook Payload\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/webhooks/products-update",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "webhooks", "products-update"]
+            },
+            "description": "Verifies that invalid or forged HMAC signatures fail timing-safe comparison and return HTTP 401 Unauthorized."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
