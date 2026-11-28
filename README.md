@@ -1,4 +1,4 @@
-# Shopify Full-Stack Assignment: Product Management & Centralized Master Logs
+# Shopify Product Management & Multi-Store Activity Monitoring
 
 A production-grade full-stack engineering implementation spanning:
 1. **Part 1 — Shopify Theme Development**: Reusable Online Store 2.0 section (`multipurpose-listing.liquid`) supporting Products, Collections, Articles, and Pages with native responsive scroll snapping and metafield integration.
