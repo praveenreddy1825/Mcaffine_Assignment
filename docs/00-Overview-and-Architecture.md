@@ -124,8 +124,9 @@ The section can be added to any JSON template. Shopify's theme checker reports n
                          |         /api/webhooks/             |
                          |           products-update          |
                          | Part 3: /api/webhooks/shopify      |
-                         |         /api/activities            |
-                         |         /api/stores                |
+                         |         /api/logs                  |
+                         |         /api/webhooks/             |
+                         |           simulate-deployment      |
                          +------------------------------------+
                                           |
                                           v

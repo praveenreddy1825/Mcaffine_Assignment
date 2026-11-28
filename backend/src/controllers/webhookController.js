@@ -19,7 +19,7 @@ async function handleProductUpdateWebhook(req, res) {
     const apiVersion = req.headers['x-shopify-api-version'] || config.shopify.apiVersion;
     const deliveryId = req.headers['x-shopify-webhook-id'] || req.headers['x-shopify-delivery-id'];
 
-    const secret = config.shopify.clientSecret;
+    const secret = process.env.SHOPIFY_WEBHOOK_SECRET || config.shopify.clientSecret;
     const isValid = verifyShopifyHmac(req.rawBody, hmacHeader, secret);
 
     if (!isValid) {
@@ -139,7 +139,7 @@ async function handleCentralizedWebhook(req, res) {
     const deliveryId = req.headers['x-shopify-webhook-id'] || req.headers['x-shopify-delivery-id'];
 
     // HMAC verification
-    const secret = config.shopify.clientSecret;
+    const secret = process.env.SHOPIFY_WEBHOOK_SECRET || config.shopify.clientSecret;
     const isValid = verifyShopifyHmac(req.rawBody, hmacHeader, secret);
 
     if (!isValid) {

@@ -120,16 +120,16 @@ Deployments are simulated in the prototype and clearly labelled. In production, 
 
 ## 11. API
 
-| Endpoint | Purpose |
-| :--- | :--- |
-| `POST /api/stores/connect`, `GET /api/stores` | Connect and list stores |
-| `POST /api/webhooks/shopify` | Receive Shopify webhooks |
-| `GET /api/activities` | List activities with filters and pagination |
-| `GET /api/activities/:id` | Activity details |
-| `GET /api/activities/summary` | Dashboard totals |
-| `GET /api/activities/export` | CSV export |
+| Endpoint | Status | Purpose |
+| :--- | :--- | :--- |
+| `POST /api/webhooks/shopify` | Implemented | Centralized webhook ingestion for products, collections, discounts and themes |
+| `POST /api/webhooks/simulate-deployment` | Implemented | Test endpoint simulating Git/CI theme deployment event |
+| `GET /api/logs` | Implemented | List normalized logs with pagination, filtering (store, category, action, date) and keyword search |
+| `GET /api/logs/:id` | Implemented | Single activity detail with field-level diffs and raw payload |
+| `POST /api/stores/connect`, `GET /api/stores` | Proposed | Multi-tenant store connection and credential management |
+| `GET /api/logs/export` | Proposed | CSV export endpoint |
 
-Required scopes: `read_products` (products, collections and Events API lookups), `read_discounts`, `read_themes`. Full API details and sample payloads are in `docs/master-logs-api.md`.
+Required scopes: `read_products` (products, collections and Events API lookups), `read_discounts`, `read_themes`. Full test requests and sample payloads are provided in `docs/postman_collection.json`.
 
 ## 12. Testing
 
