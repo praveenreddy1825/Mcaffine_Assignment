@@ -35,6 +35,8 @@ Detailed architectural, technical, and operational documentation is maintained i
 - 📑 [**Part 1 Theme Report**](docs/part-1-theme/Part-1-Theme-Report.md) ([PDF](docs/part-1-theme/Part-1-Theme-Report.pdf)): Liquid section implementation, schema, CSS/JS, performance, and Theme Editor setup.
 - 📑 [**Part 2 Backend Report**](docs/part-2-backend/Part-2-Backend-Report.md) ([PDF](docs/part-2-backend/Part-2-Backend-Report.pdf)): GraphQL API (2026-10), cursor pagination, location inventory mutations, and HMAC verification.
 - 📑 [**Part 3 Master Logs Report**](docs/part-3-master-logs/Part-3-Master-Logs-Report.md) ([PDF](docs/part-3-master-logs/Part-3-Master-Logs-Report.pdf)): Multi-store event ingestion, honest attribution, IST dashboard, and scaling Q&A.
+- 📑 [**Shopify Admin & Metafield Setup Guide**](docs/shopify-setup.md): Step-by-step instructions for metafield definitions, dynamic sources, and templates.
+- 📑 [**Master Logs API & Event Reference**](docs/master-logs-api.md): Complete schema reference, query endpoints, indexes, and simulated deployment events.
 - 📑 [**Postman Collection**](docs/postman_collection.json): Ready-to-import requests for Product APIs, Master Logs APIs, and Webhook HMAC security tests.
 
 ---
@@ -109,8 +111,23 @@ Detailed architectural, technical, and operational documentation is maintained i
 │   └── preview/
 │       └── index.html                  # Standalone local browser preview
 └── docs/
+    ├── 00-Overview-and-Architecture.md # Project summary, system design & Q&A
+    ├── 00-Overview-and-Architecture.pdf# Printable PDF
+    ├── part-1-theme/
+    │   ├── Part-1-Theme-Report.md      # Theme section, schema & CSS/JS report
+    │   ├── Part-1-Theme-Report.pdf     # Printable PDF
+    │   └── screenshots/                # Theme Editor & storefront screenshots
+    ├── part-2-backend/
+    │   ├── Part-2-Backend-Report.md    # GraphQL API, inventory & webhook report
+    │   ├── Part-2-Backend-Report.pdf   # Printable PDF
+    │   └── screenshots/                # Postman test screenshots
+    ├── part-3-master-logs/
+    │   ├── Part-3-Master-Logs-Report.md# Master Logs system & architecture report
+    │   ├── Part-3-Master-Logs-Report.pdf # Printable PDF
+    │   └── screenshots/                # Operations dashboard screenshots
     ├── postman_collection.json         # Postman collection for APIs & webhook security
-    └── shopify-setup.md                # Metafield & Shopify Admin setup guide
+    ├── shopify-setup.md                # Metafield & Shopify Admin setup guide
+    └── master-logs-api.md              # Master Logs API reference & event schema
 ```
 
 ---
