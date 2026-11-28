@@ -1,14 +1,11 @@
 /**
  * Dedicated API Service for Master Logs
- * Connects directly to backend endpoints:
- * - GET /api/logs
- * - GET /api/logs/:id
  */
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
 /**
- * Fetch paginated, filtered, and searched Master Logs from GET /api/logs
+ * Fetch paginated, filtered, and searched Master Logs
  * @param {Object} params
  * @param {number} [params.page=1]
  * @param {number} [params.limit=20]
@@ -56,7 +53,7 @@ export async function getLogs(params = {}) {
 }
 
 /**
- * Fetch single log details by MongoDB ObjectId from GET /api/logs/:id
+ * Fetching a single log
  * @param {string} id
  */
 export async function getLogById(id) {
@@ -85,9 +82,7 @@ export async function getLogById(id) {
 }
 
 /**
- * Derive true category totals directly from server metadata
- * Executes lightweight limit=1 queries against backend to read pagination.totalRecords
- * Avoids misrepresenting single-page counts as global store totals.
+ * Getting category totals
  */
 export async function getCategoryTotals(storeDomain = '') {
   const categories = ['product', 'collection', 'discount', 'theme'];
@@ -100,13 +95,13 @@ export async function getCategoryTotals(storeDomain = '') {
   };
 
   try {
-    // 1. Overall total
+    // 1. Total logs
     const totalQuery = { limit: 1 };
     if (storeDomain) totalQuery.storeDomain = storeDomain;
     const allRes = await getLogs(totalQuery);
     results.total = allRes?.pagination?.totalRecords || 0;
 
-    // 2. Parallel queries for category counts
+    // 2. Parallel queries
     const catPromises = categories.map((cat) => {
       const catQuery = { limit: 1, eventCategory: cat };
       if (storeDomain) catQuery.storeDomain = storeDomain;

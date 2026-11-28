@@ -1,13 +1,12 @@
 /**
- * Date and Time Formatter for Centralized Master Logs
- * Formats timestamps in IST (Asia/Kolkata) with UTC fallback and relative time.
+ * Date and Time Formatter for Master Logs
+ * Formats timestamps in IST with UTC fallback and relative time.
  */
 
 const IST_TIMEZONE = 'Asia/Kolkata';
 
 /**
  * Format ISO UTC string into full IST display
- * e.g., "27 Nov 2026, 11:30:15 PM IST"
  */
 export function formatToIST(dateInput) {
   if (!dateInput) return '—';
@@ -32,9 +31,7 @@ export function formatToIST(dateInput) {
   }
 }
 
-/**
- * Format date into ISO UTC string for technical precision
- */
+// Format date into ISO UTC string
 export function formatToUTC(dateInput) {
   if (!dateInput) return '—';
   const d = new Date(dateInput);
@@ -42,9 +39,7 @@ export function formatToUTC(dateInput) {
   return d.toISOString();
 }
 
-/**
- * Relative time helper (e.g. "3 mins ago", "2 hours ago")
- */
+// Relative time helper
 export function formatRelativeTime(dateInput) {
   if (!dateInput) return '';
   const d = new Date(dateInput);
@@ -63,9 +58,7 @@ export function formatRelativeTime(dateInput) {
   return `${diffDay}d ago`;
 }
 
-/**
- * Calculate ingestion latency in milliseconds
- */
+// Calculate latency in milliseconds
 export function calculateLatency(occurredAt, receivedAt) {
   if (!occurredAt || !receivedAt) return null;
   const occ = new Date(occurredAt).getTime();
