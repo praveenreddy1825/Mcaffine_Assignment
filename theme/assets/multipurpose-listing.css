@@ -149,8 +149,21 @@
 /* Grid fallback behavior */
 .mpl-is-grid .mpl-track {
   display: grid;
-  grid-template-columns: repeat(var(--mpl-desktop-cols, 4), minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--mpl-card-spacing, 12px);
   overflow-x: visible;
+}
+
+@media (min-width: 768px) {
+  .mpl-is-grid .mpl-track {
+    grid-template-columns: repeat(var(--mpl-desktop-cols, 4), minmax(0, 1fr));
+    gap: var(--mpl-card-spacing, 16px);
+  }
+}
+
+.mpl-is-grid .mpl-item {
+  flex: none;
+  width: 100%;
 }
 
 /* Card item widths */
@@ -280,16 +293,27 @@
 .mpl-card-content {
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 12px;
   flex-grow: 1;
 }
 
+@media (min-width: 768px) {
+  .mpl-card-content {
+    padding: 16px;
+  }
+}
+
 .mpl-card-eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   color: #6b7280;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
   margin: 0 0 6px 0;
 }
 

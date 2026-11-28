@@ -14,8 +14,8 @@
         "desktop_columns": 4,
         "mobile_card_width": "82%",
         "card_spacing": 16,
-        "enable_slider": false,
-        "enable_arrows": false,
+        "enable_slider": true,
+        "enable_arrows": true,
         "background_color": "#ffffff",
         "text_color": "#111827",
         "card_background": "#f9fafb"
