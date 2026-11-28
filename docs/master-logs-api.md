@@ -1,6 +1,6 @@
 # Centralized Master Logs API & Event Reference
 
-Comprehensive reference for the Centralized Multi-Store Master Logs retrieval APIs, event normalization schema, webhook ingestion pipeline, and simulated deployment event source.
+API reference and event schema guide for the Centralized Multi-Store Master Logs system, covering query endpoints, webhook ingestion, and the simulated deployment event source.
 
 ---
 

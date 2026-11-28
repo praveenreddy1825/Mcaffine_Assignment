@@ -1,6 +1,6 @@
 # Part 3: Architecture Walkthrough & System Design
 
-This document answers the core architecture questions for the **Centralized Multi-Store Master Logs System**, providing an evaluation-grade breakdown of multi-store onboarding, security, event ordering, actor attribution, CI/CD code deployments, scaling, and data privacy.
+This document explains the system design for the **Centralized Multi-Store Master Logs System** and answers the 7 core walkthrough questions: multi-store onboarding, webhook security, event ordering, actor attribution, CI/CD code deployments, scaling, and data privacy.
 
 ---
 

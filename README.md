@@ -31,7 +31,7 @@ A production-grade full-stack engineering implementation spanning:
 ## Technical Documentation Index
 
 Detailed architectural and operational documentation is maintained in the [`docs/`](docs/) directory:
-- 📑 [**Assignment Completeness Audit Report**](docs/assignment-completeness-report.md): Final checklist and verification report auditing Parts 1, 2, and 3 against the candidate brief (`SWD_Assignment.pdf`).
+- 📑 [**Developer Overview & Deliverables**](docs/assignment-completeness-report.md): Plain-English summary of Parts 1, 2, and 3, how to run them, and key design decisions.
 - 📑 [**System Architecture & Data Flow**](docs/architecture.md): Visual Mermaid diagram separating actual implemented flows from proposed production components (queue, workers, DLQ).
 - 📑 [**Part 3 Architecture Walkthrough**](docs/part3-architecture-walkthrough.md): Technical analysis of multi-store onboarding, event ordering, actor attribution, Git vs. Admin edits, and scaling.
 - 📑 [**Master Logs API & Event Reference**](docs/master-logs-api.md): Complete specifications for retrieval endpoints, query parameters, MongoDB schema, and redacted sample payloads.
@@ -300,8 +300,8 @@ The frontend is a dedicated, production-grade operations dashboard built with Re
 
 ### Features
 1. **Live Summary Cards**:
-   - Total Events, Product Events, Collection Events, and Discount Events.
-   - **Data Attribution**: Derived directly from server-side pagination metadata queries (`limit=1`) rather than misrepresenting single-page counts as global store totals or generating fake mock counters.
+   - Displays global counts for Total Events, Product Events, Collection Events, Discount Events, and Theme Deployments.
+   - Derived directly from live server-side database counts (`limit=1` pagination metadata queries).
 2. **Server-Side Filter Toolbar**:
    - **Search**: Case-insensitive search across `resourceTitle` and `resourceId`.
    - **Store Domain**: Filter by specific Shopify store domain.
@@ -354,7 +354,7 @@ The frontend is a dedicated, production-grade operations dashboard built with Re
 ## Testing Guide & Automated Verification
 
 ### Automated Integration Tests
-An automated test suite is provided in [`backend/tests/logApi.test.js`](file:///c:/Users/prave/pravee/Projects/Mcaffine_Shopify_/backend/tests/logApi.test.js) covering pagination, filtering, search, date ranges, error cases, and single log retrieval.
+An automated test suite is provided in [`backend/tests/logApi.test.js`](backend/tests/logApi.test.js) covering pagination, filtering, search, date ranges, error cases, and single log retrieval.
 
 To run:
 ```bash
